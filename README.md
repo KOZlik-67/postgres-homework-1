@@ -11,7 +11,7 @@
    ```
 
 2. Открой базу `north` в pgAdmin и выполни `create_tables.sql` через **Query Tool**. Из терминала тот же SQL можно выполнить командой `psql -h localhost -U postgres -d north -v ON_ERROR_STOP=1 -f create_tables.sql`.
-3. Скачай `employees_data.csv`, `customers_data.csv` и `orders_data.csv` в папку `north_data` рядом с `main.py`. [Исходные файлы Skypro](https://github.com/skypro-008/postgres-homeworks/tree/main/homework-1/north_data)
+3. CSV уже находятся в папке `north_data` рядом с `main.py`. [Исходные файлы Skypro](https://github.com/skypro-008/postgres-homeworks/tree/main/homework-1/north_data)
 4. Установи зависимость и запусти импорт. В PowerShell 7 команда `Read-Host` попросит пароль PostgreSQL.
 
    ```powershell
@@ -35,3 +35,9 @@ SELECT
 ```
 
 Для исходных CSV результат — **9 сотрудников, 91 клиент и 830 заказов**.
+
+Подробная инструкция, включая команды для Windows PowerShell 5.1: [RUN.md](RUN.md).
+
+Проверено на PostgreSQL 16.4 и Python 3.13: создание таблиц, загрузка всех
+930 записей, полное совпадение полей с CSV, повторная загрузка без дубликатов
+и откат всей транзакции при нарушении внешнего ключа.
